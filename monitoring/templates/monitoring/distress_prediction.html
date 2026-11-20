@@ -1,392 +1,878 @@
-{% load static %}
 
 {% load static %}
 <!DOCTYPE html>
-<<<<<<< HEAD
-
-<html>
-
-<head>
-
-```
-<title>AI Distress Prediction - MindCare AI</title>
-
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
-```
-
-=======
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Distress Prediction | MindCare AI</title>
-    <link rel="stylesheet" href="{% static 'css/distress_prediction.css' %}">
->>>>>>> 3033378 (11.10.26)
+
+    <title>AI Insights | MindCare AI</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --green: #648b75;
+            --green-dark: #426b55;
+            --green-light: #edf4ee;
+            --text: #26372d;
+            --muted: #849087;
+            --border: #e4eae4;
+            --lavender: #f1edfa;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f6f8f5;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 48px;
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            font-size: 22px;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-heading {
+            margin: 0 0 16px 10px;
+            color: #9aa59c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .navigation {
+            display: grid;
+            gap: 7px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            color: #718076;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link span {
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .sidebar-note {
+            margin-top: auto;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #edf5ed, #f4effb);
+        }
+
+        .sidebar-note h4 {
+            margin: 9px 0 6px;
+            font-size: 13px;
+        }
+
+        .sidebar-note p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            color: var(--green-dark);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            width: calc(100% - 245px);
+            max-width: 1500px;
+            margin-left: 245px;
+            padding: 40px 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+        }
+
+        .topbar h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+        }
+
+        .topbar p.subtitle {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .date-chip {
+            padding: 11px 17px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: white;
+            color: var(--green-dark);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 35px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border: 1px solid #e4ebe3;
+            border-radius: 22px;
+            background: linear-gradient(115deg, #eaf3e9, #f1eef9);
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: white;
+            color: var(--green-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero h2 {
+            margin-bottom: 12px;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(23px, 3vw, 31px);
+            line-height: 1.3;
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: #69796d;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 115px;
+            height: 115px;
+            border: 12px solid rgba(255,255,255,0.65);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.7);
+            color: var(--green);
+            font-size: 48px;
+        }
+
+        /* PREDICTION CARD */
+
+        .prediction-card {
+            padding: 30px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 8px 30px rgba(50, 75, 55, 0.04);
+        }
+
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .prediction-header h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .prediction-status {
+            padding: 11px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-low {
+            background: #e7f5e9;
+            color: #34754b;
+        }
+
+        .status-moderate {
+            background: #fff4df;
+            color: #a66a12;
+        }
+
+        .status-high {
+            background: #fde9e9;
+            color: #b33e3e;
+        }
+
+        .status-unavailable {
+            background: #eef0ed;
+            color: #68756b;
+        }
+
+        .prediction-description {
+            padding: 18px;
+            border-radius: 13px;
+            background: #f8faf7;
+            color: #647267;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DATA GRID */
+
+        .section-title {
+            margin: 30px 0 17px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .data-card {
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .data-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(50, 75, 55, 0.07);
+        }
+
+        .data-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: var(--green-light);
+            font-size: 19px;
+        }
+
+        .data-card:nth-child(even) .data-icon {
+            background: var(--lavender);
+        }
+
+        .data-label {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .data-description {
+            margin-top: 8px;
+            color: #89958b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* RECOMMENDATIONS */
+
+        .recommendation-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 13px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: white;
+        }
+
+        .recommendation-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 18px;
+        }
+
+        .recommendation-card p {
+            color: #657368;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            padding: 18px;
+            border: 1px solid #e8e5d8;
+            border-radius: 13px;
+            background: #fffdf5;
+            color: #756e56;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main-content {
+                width: calc(100% - 205px);
+                margin-left: 205px;
+                padding: 30px 25px;
+            }
+
+            .data-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+
+            .app-layout {
+                display: block;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .navigation {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sidebar-note {
+                display: none;
+            }
+
+            .back-link {
+                display: inline-block;
+            }
+
+            .main-content {
+                width: 100%;
+                margin: 0;
+                padding: 25px 17px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero-icon {
+                width: 70px;
+                height: 70px;
+                border-width: 7px;
+                font-size: 30px;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prediction-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-icon {
+                display: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<<<<<<< HEAD
-```
-<nav class="navbar">
-
-    <div>
-        <h2>MindCare AI</h2>
-    </div>
-
-    <div>
-        <a href="{% url 'dashboard' %}">Dashboard</a>
-    </div>
-
-</nav>
-
-<main class="container">
-
-    <section class="ai-card ai-glow">
-
-        <div class="ai-badge">
-            AI DISTRESS ANALYSIS
-        </div>
-
-        <h1>AI Distress Prediction</h1>
-
-        <p>
-            Your current wellness data has been analyzed by the
-            MindCare AI prediction system.
-        </p>
-
-        <div class="wellness-card">
-
-            <div class="data-label">
-                PREDICTED DISTRESS LEVEL
-            </div>
-
-            <div class="wellness-score distress-level">
-                {{ distress_level }}
-            </div>
-
-        </div>
-
-    </section>
-
-    <section>
-
-        <div class="section-title">
-
-            <h2>Data Used by AI</h2>
-
-            <p>
-                The prediction is based on your latest wellness indicators.
-            </p>
-
-        </div>
-
-        <div class="grid">
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    MOOD
-                </div>
-
-                <div class="data-value">
-                    {{ mood }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    SLEEP HOURS
-                </div>
-
-                <div class="data-value">
-                    {{ sleep_hours }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    SLEEP QUALITY
-                </div>
-
-                <div class="data-value">
-                    {{ sleep_quality }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    STRESS SCORE
-                </div>
-
-                <div class="data-value">
-                    {{ stress_score }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    JOURNAL SENTIMENT
-                </div>
-
-                <div class="data-value">
-                    {{ journal_sentiment }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    FACIAL EXPRESSION
-                </div>
-
-                <div class="data-value">
-                    {{ facial_expression }}
-                </div>
-
-            </div>
-
-            <div class="data-card">
-
-                <div class="data-label">
-                    HEART RATE
-                </div>
-
-                <div class="data-value">
-                    {{ heart_rate }} BPM
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="recommendation-card">
-
-        <h2>MindCare AI Insight</h2>
-
-        <p>
-            This prediction is generated from the wellness information
-            currently available in your account. Continue recording your
-            daily data for a more complete picture of your wellness trends.
-        </p>
-
-    </div>
-
-    <div style="text-align: center; margin-top: 30px;">
-
-        <a href="{% url 'dashboard' %}" class="button button-secondary">
-            Back to Dashboard
-        </a>
-
-    </div>
-
-</main>
-
-<footer class="footer">
-
-    <p>MindCare AI • AI-powered wellness monitoring.</p>
-
-</footer>
-```
-=======
 <div class="app-layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <a href="{% url 'dashboard' %}" class="brand">
             <span class="brand-icon">✦</span>
-            <span>MindCare <small>AI WELLNESS</small></span>
+            <span>
+                MindCare
+                <small>AI WELLNESS</small>
+            </span>
         </a>
 
         <p class="nav-heading">YOUR WELLNESS</p>
 
         <nav class="navigation">
-            <a href="{% url 'dashboard' %}" class="nav-link"><span>⌂</span> Dashboard</a>
-            <a href="{% url 'mood' %}" class="nav-link"><span>☻</span> Mood Tracking</a>
-            <a href="{% url 'sleep' %}" class="nav-link"><span>☾</span> Sleep Tracking</a>
-            <a href="{% url 'journal' %}" class="nav-link"><span>▤</span> My Journal</a>
-            <a href="{% url 'stress' %}" class="nav-link"><span>♡</span> Stress Tracking</a>
-            <a href="{% url 'breathing' %}" class="nav-link"><span>◎</span> Breathing</a>
-            <a href="{% url 'heart_rate' %}" class="nav-link"><span>♡</span> Heart Rate</a>
-            <a href="{% url 'distress_prediction' %}" class="nav-link active"><span>✧</span> AI Insights</a>
+
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{% url 'mood' %}" class="nav-link">
+                <span>☻</span> Mood Tracking
+            </a>
+
+            <a href="{% url 'sleep' %}" class="nav-link">
+                <span>☾</span> Sleep Tracking
+            </a>
+
+            <a href="{% url 'journal' %}" class="nav-link">
+                <span>▤</span> My Journal
+            </a>
+
+            <a href="{% url 'stress' %}" class="nav-link">
+                <span>♡</span> Stress Tracking
+            </a>
+
+            <a href="{% url 'breathing' %}" class="nav-link">
+                <span>◎</span> Breathing
+            </a>
+
+            <a href="{% url 'heart_rate' %}" class="nav-link">
+                <span>♥</span> Heart Rate
+            </a>
+
+            <a href="{% url 'distress_prediction' %}" class="nav-link active">
+                <span>✧</span> AI Insights
+            </a>
+
         </nav>
 
         <div class="sidebar-note">
-            <div class="note-icon">🌿</div>
-            <h3>You are more than a score</h3>
-            <p>Your well-being is personal. Use these insights as one small part of your self-care journey.</p>
+            <div>🌿</div>
+            <h4>Your wellbeing matters</h4>
+            <p>Small steps towards better mental wellness can make a difference.</p>
         </div>
 
-        <a href="{% url 'dashboard' %}" class="back-link">← Back to Dashboard</a>
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="topbar">
+
             <div>
-                <p class="eyebrow">PERSONALIZED WELLNESS INSIGHTS</p>
-                <h1>AI Distress Prediction <span>✧</span></h1>
+                <p class="eyebrow">MINCARE AI · PERSONAL WELLNESS</p>
+                <h1>AI Wellness Insights ✨</h1>
+                <p class="subtitle">
+                    Understand your wellness indicators and discover helpful suggestions.
+                </p>
             </div>
-            <div class="date-chip">✦ &nbsp; Your wellness overview</div>
+
+            <div class="date-chip">
+                ✦ &nbsp; AI Analysis
+            </div>
+
         </header>
 
-        <section class="welcome-banner">
-            <div class="welcome-text">
-                <span class="banner-label">UNDERSTAND · REFLECT · CARE</span>
-                <h2>Understand your patterns with a little more clarity.</h2>
-                <p>Review the distress level predicted by your AI model alongside the wellness information used to generate the result.</p>
-                <div class="banner-meta">
-                    <span>✧ &nbsp; AI-generated estimate</span>
-                    <span>♡ &nbsp; A starting point for reflection</span>
-                </div>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">YOUR PERSONAL AI INSIGHTS</span>
+
+                <h2>Understand your mind. Take care of yourself.</h2>
+
+                <p>
+                    Your wellness information is brought together to provide
+                    an overview of your current indicators. Use these insights
+                    to reflect on your daily habits and wellbeing.
+                </p>
+
             </div>
-            <div class="banner-decoration" aria-hidden="true">
-                <div class="insight-orbit">
-                    <span>✧</span>
-                </div>
-                <span class="decor-star star-one">✦</span>
-                <span class="decor-star star-two">✧</span>
-            </div>
+
+            <div class="hero-icon">✧</div>
+
         </section>
 
-        <section class="result-card">
-            <div class="result-top">
-                <div class="result-icon">✧</div>
+
+        <!-- AI PREDICTION -->
+        <section class="prediction-card">
+
+            <div class="prediction-header">
+
                 <div>
-                    <p class="eyebrow">YOUR MODEL'S OUTPUT</p>
-                    <h2>Predicted distress level</h2>
-                    <p class="result-description">This is the result returned by your current AI prediction system.</p>
+                    <p class="eyebrow">MACHINE LEARNING ANALYSIS</p>
+                    <h2>Your AI Distress Prediction</h2>
                 </div>
+
+                {% if prediction == "Low Distress" %}
+                    <span class="prediction-status status-low">
+                        ✓ {{ prediction }}
+                    </span>
+
+                {% elif prediction == "Moderate Distress" %}
+                    <span class="prediction-status status-moderate">
+                        ◉ {{ prediction }}
+                    </span>
+
+                {% elif prediction == "High Distress" %}
+                    <span class="prediction-status status-high">
+                        ! {{ prediction }}
+                    </span>
+
+                {% else %}
+                    <span class="prediction-status status-unavailable">
+                        {{ prediction }}
+                    </span>
+                {% endif %}
+
             </div>
 
-            <div class="prediction-result">
-                <span class="result-label">PREDICTION</span>
-                <h3>{{ distress_level|default:"Not available" }}</h3>
-                <p>The prediction is an estimate, not a clinical diagnosis.</p>
+            <div class="prediction-description">
+
+                {% if prediction == "Low Distress" %}
+
+                    Your model currently indicates a low distress category
+                    based on the information provided. Continue maintaining
+                    healthy daily habits and monitoring your wellbeing.
+
+                {% elif prediction == "Moderate Distress" %}
+
+                    Your model currently indicates a moderate distress category.
+                    Consider paying attention to sleep, stress management,
+                    relaxation and your daily routine.
+
+                {% elif prediction == "High Distress" %}
+
+                    Your model currently indicates a high distress category.
+                    Consider taking time to rest, reaching out to someone you
+                    trust and seeking professional support if you need it.
+
+                {% else %}
+
+                    An AI prediction is currently unavailable. Make sure the
+                    required model file is present and its dependencies are
+                    installed. Your recorded wellness information is shown below.
+
+                {% endif %}
+
             </div>
 
-            <div class="result-disclaimer">
-                <span>ⓘ</span>
-                <p>Consider this result alongside your own experience. AI predictions can be incomplete or inaccurate, and the result alone cannot determine your mental health.</p>
-            </div>
         </section>
 
-        <section class="data-section">
-            <div class="section-header">
-                <div>
-                    <p class="eyebrow">MODEL INPUTS</p>
-                    <h2>Data used by AI</h2>
-                    <p>These are the wellness values supplied to your prediction page.</p>
-                </div>
-                <span class="section-icon">▤</span>
+
+        <!-- WELLNESS DATA -->
+        <h2 class="section-title">Your Wellness Indicators</h2>
+
+        <section class="data-grid">
+
+            <div class="data-card">
+                <div class="data-icon">😊</div>
+                <p class="data-label">MOOD SCORE</p>
+                <div class="data-value">{{ mood }} / 5</div>
+                <p class="data-description">
+                    Numeric mood input used by the prediction model.
+                </p>
             </div>
 
-            <div class="data-grid">
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon mood-icon">☻</span>
-                        <span class="data-category">MOOD</span>
-                    </div>
-                    <p class="data-label">Latest mood</p>
-                    <h3>{{ mood|default:"Not available" }}</h3>
-                    <p class="data-help">Your recorded emotional check-in.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon sleep-icon">☾</span>
-                        <span class="data-category">SLEEP</span>
-                    </div>
-                    <p class="data-label">Sleep duration</p>
-                    <h3>{{ sleep_hours|default:"Not available" }}{% if sleep_hours != None and sleep_hours != "" %} <small>hours</small>{% endif %}</h3>
-                    <p class="data-help">The sleep duration used by the model.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon quality-icon">✦</span>
-                        <span class="data-category">SLEEP</span>
-                    </div>
-                    <p class="data-label">Sleep quality</p>
-                    <h3>{{ sleep_quality|default:"Not available" }}</h3>
-                    <p class="data-help">Your recorded sleep-quality value.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon stress-icon">♡</span>
-                        <span class="data-category">STRESS</span>
-                    </div>
-                    <p class="data-label">Stress score</p>
-                    <h3>{{ stress_score|default:"Not available" }}</h3>
-                    <p class="data-help">The stress score supplied to the model.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon journal-icon">▤</span>
-                        <span class="data-category">JOURNAL</span>
-                    </div>
-                    <p class="data-label">Journal sentiment</p>
-                    <h3>{{ journal_sentiment|default:"Not available" }}</h3>
-                    <p class="data-help">Sentiment information from your journal.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon face-icon">☻</span>
-                        <span class="data-category">EXPRESSION</span>
-                    </div>
-                    <p class="data-label">Facial expression</p>
-                    <h3>{{ facial_expression|default:"Not available" }}</h3>
-                    <p class="data-help">Expression value supplied to the model.</p>
-                </article>
-
-                <article class="data-card">
-                    <div class="data-card-top">
-                        <span class="data-icon heart-icon">♥</span>
-                        <span class="data-category">HEART RATE</span>
-                    </div>
-                    <p class="data-label">Recorded heart rate</p>
-                    <h3>{{ heart_rate|default:"Not available" }}{% if heart_rate != None and heart_rate != "" %} <small>BPM</small>{% endif %}</h3>
-                    <p class="data-help">The heart-rate value used by the model.</p>
-                </article>
-
+            <div class="data-card">
+                <div class="data-icon">🌙</div>
+                <p class="data-label">SLEEP DURATION</p>
+                <div class="data-value">{{ sleep_hours }} hrs</div>
+                <p class="data-description">
+                    Your recorded sleep duration.
+                </p>
             </div>
+
+            <div class="data-card">
+                <div class="data-icon">⭐</div>
+                <p class="data-label">SLEEP QUALITY</p>
+                <div class="data-value">{{ sleep_quality }} / 5</div>
+                <p class="data-description">
+                    Numeric sleep-quality input used by the model.
+                </p>
+            </div>
+
+            <div class="data-card">
+                <div class="data-icon">🧘</div>
+                <p class="data-label">STRESS SCORE</p>
+                <div class="data-value">{{ stress_score }}</div>
+                <p class="data-description">
+                    Your recorded stress questionnaire score.
+                </p>
+            </div>
+
+            <div class="data-card">
+                <div class="data-icon">📖</div>
+                <p class="data-label">JOURNAL SENTIMENT</p>
+                <div class="data-value">{{ journal_sentiment|floatformat:2 }}</div>
+                <p class="data-description">
+                    Text sentiment polarity, ranging from -1 to +1.
+                </p>
+            </div>
+
+            <div class="data-card">
+                <div class="data-icon">🎭</div>
+                <p class="data-label">FACIAL EXPRESSION SCORE</p>
+                <div class="data-value">{{ facial_expression }} / 5</div>
+                <p class="data-description">
+                    Encoded expression score used by the prediction model.
+                </p>
+            </div>
+
+            <div class="data-card">
+                <div class="data-icon">❤️</div>
+                <p class="data-label">HEART RATE</p>
+                <div class="data-value">{{ heart_rate }} BPM</div>
+                <p class="data-description">
+                    Your latest recorded heart-rate measurement.
+                </p>
+            </div>
+
         </section>
 
-        <section class="reflection-panel">
-            <div class="reflection-icon">🌱</div>
-            <div>
-                <p class="eyebrow">YOUR NEXT STEP</p>
-                <h2>Turn insight into gentle self-care.</h2>
-                <p>Regardless of the predicted result, you can check in with your mood, maintain a consistent sleep routine, write down your thoughts, or try a comfortable breathing exercise.</p>
-                <div class="action-links">
-                    <a href="{% url 'mood' %}">Record your mood <span>→</span></a>
-                    <a href="{% url 'journal' %}">Open your journal <span>→</span></a>
-                    <a href="{% url 'breathing' %}">Try breathing <span>→</span></a>
-                </div>
-            </div>
-        </section>
 
-        <footer class="page-footer">
-            <span>MindCare AI</span>
-            <span>Be kind to yourself, always. ♡</span>
+        <!-- RECOMMENDATIONS -->
+        <h2 class="section-title">Wellness Suggestions</h2>
+
+        <div class="recommendation-card">
+            <div class="recommendation-icon">🌿</div>
+            <p>
+                Maintain a consistent daily routine and make time for activities
+                that help you relax.
+            </p>
+        </div>
+
+        {% if sleep_hours < 7 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">🌙</div>
+                <p>
+                    Your recorded sleep duration is below seven hours.
+                    Consider maintaining a regular sleep schedule and
+                    aiming for 7 to 9 hours of sleep.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if stress_score > 20 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">🧘</div>
+                <p>
+                    Your recorded stress score is high. Consider trying
+                    breathing exercises, taking breaks and seeking support
+                    if stress continues.
+                </p>
+            </div>
+        {% elif stress_score > 10 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">🌼</div>
+                <p>
+                    Your stress score suggests there may be room to improve
+                    stress management. Try regular relaxation exercises.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if journal_sentiment < 0 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">📖</div>
+                <p>
+                    Your latest journal sentiment score is negative.
+                    Writing down your thoughts and speaking with someone
+                    you trust may help.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if facial_expression == 1 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">💚</div>
+                <p>
+                    Your recorded expression score is low. Remember that
+                    facial-expression estimates are not reliable measures
+                    of someone's actual emotional state.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if heart_rate > 100 %}
+            <div class="recommendation-card">
+                <div class="recommendation-icon">❤️</div>
+                <p>
+                    Your recorded heart rate is above 100 BPM. Consider
+                    the circumstances of the measurement, such as recent
+                    activity or rest. Seek medical advice if you are concerned
+                    or have symptoms.
+                </p>
+            </div>
+        {% endif %}
+
+
+        <!-- DISCLAIMER -->
+        <div class="disclaimer">
+            <span>ⓘ</span>
+            <p>
+                <strong>Important:</strong>
+                This AI prediction is an experimental wellness-support feature,
+                not a medical diagnosis or a substitute for professional care.
+                Facial-expression estimates and other model inputs may be
+                inaccurate. If you are experiencing emotional distress,
+                consider speaking with a qualified mental-health professional.
+            </p>
+        </div>
+
+
+        <footer class="footer">
+            <span>© MindCare AI</span>
+            <span>Your wellness journey matters. ♡</span>
         </footer>
 
     </main>
+
 </div>
->>>>>>> 3033378 (11.10.26)
 
 </body>
 </html>

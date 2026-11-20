@@ -1,4 +1,4 @@
-```html
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -8,129 +8,171 @@
     <title>Login | MindCare AI</title>
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
-
 <body>
-    <main class="login-page">
 
-        <section class="login-visual">
-            <div class="visual-brand">
+<main class="login-page">
+
+    <!-- Left Visual Panel -->
+    <section class="login-visual">
+
+        <div class="visual-brand">
+            <span class="brand-icon">✦</span>
+            <span>MindCare <strong>AI</strong></span>
+        </div>
+
+        <div class="visual-content">
+
+            <div class="leaf-icon">🌿</div>
+
+            <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+
+            <h1>A healthier mind starts with you.</h1>
+
+            <p class="visual-description">
+                Understand your emotions, build healthier habits,
+                and make time for your mental wellbeing every day.
+            </p>
+
+            <div class="visual-note">
+                <span class="quote-mark">“</span>
+                <p>Small steps every day can make a meaningful difference.</p>
+            </div>
+
+        </div>
+
+        <p class="visual-footer">
+            MindCare AI · Your wellbeing matters.
+        </p>
+
+    </section>
+
+    <!-- Right Login Panel -->
+    <section class="login-section">
+
+        <div class="login-card">
+
+            <div class="mobile-brand">
                 <span class="brand-icon">✦</span>
                 <span>MindCare <strong>AI</strong></span>
             </div>
 
-            <div class="visual-content">
-                <div class="leaf-icon">🌿</div>
-                <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
-                <h1>A healthier mind starts with you.</h1>
-                <p class="visual-description">
-                    Understand your emotions, build healthier habits,
-                    and make time for your mental wellbeing every day.
-                </p>
+            <div class="form-heading">
 
-                <div class="visual-note">
-                    <span class="quote-mark">“</span>
-                    <p>Small steps every day can make a meaningful difference.</p>
-                </div>
+                <span class="welcome-tag">WELCOME BACK</span>
+
+                <h2>Sign in to your account</h2>
+
+                <p>Continue your personal wellness journey.</p>
+
             </div>
 
-            <p class="visual-footer">MindCare AI · Your wellbeing matters.</p>
-        </section>
-
-        <section class="login-section">
-            <div class="login-card">
-
-                <div class="mobile-brand">
-                    <span class="brand-icon">✦</span>
-                    <span>MindCare <strong>AI</strong></span>
+            {% if error %}
+                <div class="error-message" role="alert">
+                    <span>⚠</span>
+                    {{ error }}
                 </div>
+            {% endif %}
 
-                <div class="form-heading">
-                    <span class="welcome-tag">WELCOME BACK</span>
-                    <h2>Sign in to your account</h2>
-                    <p>Continue your personal wellness journey.</p>
-                </div>
-
-                {% if error %}
+            {% if messages %}
+                {% for message in messages %}
                     <div class="error-message" role="alert">
-                        <span>⚠</span> {{ error }}
+                        {{ message }}
                     </div>
-                {% endif %}
+                {% endfor %}
+            {% endif %}
 
-                <form method="POST" class="login-form">
-                    {% csrf_token %}
+            <form method="POST" class="login-form">
 
-                    <div class="form-group">
-                        <label for="username">Username</label>
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            placeholder="Enter your username"
-                            autocomplete="username"
-                            required
-                            autofocus
-                        >
-                    </div>
+                {% csrf_token %}
 
-                    <div class="form-group">
-                        <div class="label-row">
-                            <label for="password">Password</label>
-                        </div>
+                <div class="form-group">
 
-                        <div class="password-wrapper">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Enter your password"
-                                autocomplete="current-password"
-                                required
-                            >
-                            <button
-                                type="button"
-                                class="toggle-password"
-                                id="togglePassword"
-                                aria-label="Show password"
-                            >Show</button>
-                        </div>
-                    </div>
+                    <label for="username">Username</label>
 
-                    <button type="submit" class="login-button">
-                        Sign In <span>→</span>
-                    </button>
-                </form>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
 
-                <div class="form-divider">
-                    <span>NEW TO MINDCARE AI?</span>
                 </div>
 
-                <a href="{% url 'register' %}" class="register-button">
-                    Create an account
-                </a>
+                <div class="form-group">
 
-                <p class="privacy-note">
-                    🌱 Take a moment for yourself. You're worth it.
-                </p>
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="form-divider">
+                <span>NEW TO MINDCARE AI?</span>
             </div>
-        </section>
 
-    </main>
+            <a href="{% url 'register' %}" class="register-button">
+                Create an account
+            </a>
 
-    <script>
-        const toggleButton = document.getElementById("togglePassword");
-        const passwordInput = document.getElementById("password");
+            <p class="privacy-note">
+                🌱 Take a moment for yourself. You're worth it.
+            </p>
 
-        toggleButton.addEventListener("click", function () {
-            const isPassword = passwordInput.type === "password";
+        </div>
 
-            passwordInput.type = isPassword ? "text" : "password";
-            toggleButton.textContent = isPassword ? "Hide" : "Show";
-            toggleButton.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password"
-            );
-        });
-    </script>
+    </section>
+
+</main>
+
+<!-- Show / Hide Password -->
+<script>
+    const toggleButton = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    toggleButton.addEventListener("click", function () {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        toggleButton.textContent = isPassword ? "Hide" : "Show";
+
+        toggleButton.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
+    });
+</script>
+
 </body>
 </html>
-```

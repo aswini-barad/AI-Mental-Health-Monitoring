@@ -1,57 +1,257 @@
-<!DOCTYPE html>
-<html>
 
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Stress Result - MindCare AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Assessment Result | MindCare AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7f3;
+            color: #263d34;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 45px;
+            box-shadow: 0 12px 40px rgba(48, 83, 65, 0.09);
+            text-align: center;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            background: #628d76;
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 18px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #628d76;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: #263d34;
+        }
+
+        .subtitle {
+            color: #829087;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .score-card {
+            background: #f3f7f3;
+            border-radius: 18px;
+            padding: 28px 20px;
+            margin-bottom: 22px;
+        }
+
+        .score-label {
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 52px;
+            font-weight: 750;
+            color: #47765e;
+        }
+
+        .out-of {
+            font-size: 19px;
+            color: #89958d;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .low {
+            background: #e3f4e8;
+            color: #287448;
+        }
+
+        .moderate {
+            background: #fff1d8;
+            color: #a56a13;
+        }
+
+        .high {
+            background: #fde6e6;
+            color: #bd4141;
+        }
+
+        .message {
+            background: #fafcf9;
+            border: 1px solid #e6eee6;
+            border-radius: 14px;
+            padding: 22px;
+            line-height: 1.8;
+            color: #66766c;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #628d76;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #4e765f;
+        }
+
+        .secondary {
+            border: 1px solid #628d76;
+            color: #527b63;
+            background: white;
+        }
+
+        .secondary:hover {
+            background: #f0f6f0;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #a0aaa3;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .result-container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .score {
+                font-size: 43px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Stress Assessment Result</h1>
+    <div class="result-container">
 
-    <h2>Your Score: {{ score }}/30</h2>
+        <div class="logo">✦</div>
 
-    <h2>
-        Stress Level: {{ level|title }}
-    </h2>
+        <div class="brand">MINDCARE AI</div>
 
-    {% if level == 'low' %}
+        <h1>Stress Assessment Result</h1>
 
-        <p>
-            Your stress level appears to be low.
-            Keep maintaining healthy daily habits.
+        <p class="subtitle">
+            Your personal wellness assessment summary
         </p>
 
-    {% elif level == 'moderate' %}
+        <div class="score-card">
+            <p class="score-label">YOUR STRESS SCORE</p>
 
-        <p>
-            Your stress level appears to be moderate.
-            Consider taking some time to relax and practice
-            breathing exercises.
-        </p>
+            <div class="score">
+                {{ score }}<span class="out-of">/30</span>
+            </div>
+        </div>
 
-    {% else %}
+        {% if level == 'low' %}
+            <div class="level low">● Low Stress</div>
 
-        <p>
-            Your stress level appears to be high.
-            Consider taking a break, practicing relaxation
-            exercises, and seeking appropriate support if needed.
-        </p>
+            <div class="message">
+                Your stress level appears to be low.
+                Keep maintaining healthy daily habits, regular
+                sleep and a balanced routine.
+            </div>
 
-    {% endif %}
+        {% elif level == 'moderate' %}
+            <div class="level moderate">● Moderate Stress</div>
 
-    <br>
+            <div class="message">
+                Your stress level appears to be moderate.
+                Consider taking some time to relax, practicing
+                breathing exercises and maintaining a healthy
+                daily routine.
+            </div>
 
-    <a href="{% url 'stress' %}">
-        Take Assessment Again
-    </a>
+        {% else %}
+            <div class="level high">● High Stress</div>
 
-    <br><br>
+            <div class="message">
+                Your stress level appears to be high.
+                Consider taking a break, practicing relaxation
+                exercises and seeking appropriate support
+                if needed.
+            </div>
+        {% endif %}
 
-    <a href="{% url 'dashboard' %}">
-        Back to Dashboard
-    </a>
+        <div class="actions">
+
+            <a href="{% url 'stress' %}" class="btn primary">
+                Take Assessment Again
+            </a>
+
+            <a href="{% url 'dashboard' %}" class="btn secondary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <div class="footer">
+            MindCare AI · Your wellness matters
+        </div>
+
+    </div>
 
 </body>
-
 </html>

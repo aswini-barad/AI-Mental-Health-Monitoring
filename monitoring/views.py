@@ -4,7 +4,6 @@ from django.http import JsonResponse
 from django.conf import settings
 import base64
 import numpy as np
-from deepface import DeepFace
 from django.views.decorators.http import require_POST
 
 import json
@@ -599,21 +598,15 @@ def recommendations(request):
             'sleep_hours': sleep_hours,
             'stress_score': stress_score,
             'journal_sentiment': journal_sentiment,
-<<<<<<< HEAD
             'expression': expression,
             'heart_rate': heart_rate,
             'distress_level': distress_level,
         },
-=======
-            'facial_expression': facial_expression,
-            'heart_rate': heart_rate
-        }
->>>>>>> 3033378 (11.10.26)
     )
 
 
 @login_required
-<<<<<<< HEAD
+
 def recommendation_history(request):
     recommendation_history = Recommendation.objects.filter(
         user=request.user
@@ -669,17 +662,14 @@ def facial_expression(request):
         'monitoring/facial_expression.html',
         {'facial_expressions': facial_expressions},
     )
-=======
-def facial_expression(request):
-    return render(
-        request,
-        'monitoring/facial_expression.html'
-    )
+
 
 @login_required
 @require_POST
 def detect_facial_expression(request):
     try:
+        from deepface import DeepFace
+
         image_data = json.loads(request.body).get("image", "")
 
         if not image_data.startswith("data:image/"):
@@ -733,4 +723,4 @@ def detect_facial_expression(request):
             {"error": "Detection failed. Ensure your face is visible and try again."},
             status=400
         )
->>>>>>> 3033378 (11.10.26)
+
